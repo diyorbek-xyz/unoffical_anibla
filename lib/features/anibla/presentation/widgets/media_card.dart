@@ -7,12 +7,12 @@ import 'package:application/features/mano/data/models/main/book.dart';
 import 'package:application/shared/utils/base_url.dart';
 import 'package:application/features/anibla/presentation/controllers/saved_controller.dart';
 import 'package:application/shared/image_provider/fallback_provider.dart';
-import 'package:application/shared/widgets/tv_focuser.dart';
+import 'package:application/shared/utils/extensions.dart';
 import 'package:application/injection_container.dart';
-import 'package:application/main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class MediaCard extends StatefulWidget {
   final String id;
@@ -88,6 +88,7 @@ class MediaCard extends StatefulWidget {
 class _MediaCardState extends State<MediaCard> {
   late final LocalAnimesController savedController;
   bool isSaved = false;
+
   void save() {
     setState(() => isSaved = !isSaved);
     savedController.saveMedia(widget.id, widget.type);
@@ -128,7 +129,6 @@ class _MediaCardState extends State<MediaCard> {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = MediaQuery.of(context).size.width < MOBILE_WIDTH;
     final badges = [
       widget.type.toString(),
       if (widget.progress != null) widget.progress,
@@ -138,63 +138,60 @@ class _MediaCardState extends State<MediaCard> {
     final cover = GestureDetector(
       onSecondaryTapDown: (details) => handleClick(context, details.globalPosition, 10),
       onLongPressStart: (details) => handleClick(context, details.globalPosition, 10),
-      child: TvFocuser(
-        builder: (node) => InkWell(
-          focusNode: node,
-          mouseCursor: SystemMouseCursors.click,
-          borderRadius: widget.borderRadius,
-          onTap: () => context.pushNamed("media", queryParameters: widget.props.toJson()),
-          radius: 350,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 5,
-            children: [
-              AspectRatio(
-                aspectRatio: 9 / 12,
-                child: Ink(
-                  decoration: BoxDecoration(
-                    boxShadow: [BoxShadow(color: context.colors.surfaceContainerLowest, blurRadius: 4, offset: Offset(0, 2))],
-                    image: DecorationImage(
-                      isAntiAlias: true,
-                      image: imageProviderFallback(addBaseUrl(widget.thumbnail)),
-                      fit: BoxFit.cover,
-                      alignment: AlignmentGeometry.center,
-                    ),
-                    borderRadius: widget.borderRadius,
+      child: InkWell(
+        mouseCursor: SystemMouseCursors.click,
+        borderRadius: widget.borderRadius,
+        onTap: () => context.pushNamed("media", queryParameters: widget.props.toJson()),
+        radius: 350,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 5,
+          children: [
+            AspectRatio(
+              aspectRatio: 9 / 12,
+              child: Ink(
+                decoration: BoxDecoration(
+                  boxShadow: [BoxShadow(color: context.colors.surfaceContainerLowest, blurRadius: 4, offset: Offset(0, 2))],
+                  image: DecorationImage(
+                    isAntiAlias: true,
+                    image: imageProviderFallback(addBaseUrl(widget.thumbnail)),
+                    fit: BoxFit.cover,
+                    alignment: AlignmentGeometry.center,
                   ),
-                  padding: .all(4),
-                  child: Column(
-                    crossAxisAlignment: .end,
-                    mainAxisAlignment: .end,
-                    spacing: 2,
-                    children: badges.asMap().entries.map((e) => badge(e.value, e.key + 1, badges.length)).toList(),
-                  ),
+                  borderRadius: widget.borderRadius,
+                ),
+                padding: .all(4),
+                child: Column(
+                  crossAxisAlignment: .end,
+                  mainAxisAlignment: .end,
+                  spacing: 2,
+                  children: badges.asMap().entries.map((e) => _badge(e.value, e.key + 1, badges.length)).toList(),
                 ),
               ),
-              Padding(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 5),
-                child: Text(
-                  toBeginningOfSentenceCase(widget.title),
-                  maxLines: isMobile ? 1 : 2,
-                  textAlign: TextAlign.start,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 15),
-                ),
+            ),
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(horizontal: 5),
+              child: Text(
+                toBeginningOfSentenceCase(widget.title.toNullable() ?? lorem(30)),
+                maxLines: context.isMobile ? 1 : 2,
+                textAlign: TextAlign.start,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
     return SizedBox(
-      width: (widget.expand != null && widget.expand!) ? double.infinity : (isMobile ? 150 : 180),
+      width: (widget.expand != null && widget.expand!) ? double.infinity : (context.isMobile ? 150 : 180),
       child: (widget.expand == null || !widget.expand! || widget.aspectRatio != null)
           ? AspectRatio(aspectRatio: widget.aspectRatio ?? 9 / 15, child: cover)
           : cover,
     );
   }
 
-  Ink badge(String text, int index, int total) {
+  Ink _badge(String text, int index, int total) {
     final inner = Radius.circular(0);
     final outer = Radius.circular(100);
     final isFirst = index == 1 && total != 1;
@@ -219,7 +216,9 @@ class _MediaCardState extends State<MediaCard> {
         color: context.colors.primaryContainer.withAlpha(220),
       ),
       padding: .symmetric(vertical: 2, horizontal: 10),
-      child: Text(text, style: context.textTheme.labelLarge?.copyWith(color: context.colors.onPrimaryContainer)),
+      child: Skeleton.ignore(
+        child: Text(text, style: context.textTheme.labelLarge?.copyWith(color: context.colors.onPrimaryContainer)),
+      ),
     );
   }
 }

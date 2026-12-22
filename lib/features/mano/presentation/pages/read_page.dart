@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
 import 'package:application/features/anibla/data/models/props/media_props.dart';
@@ -5,14 +7,12 @@ import 'package:application/features/mano/data/models/data/mano_chapter.dart';
 import 'package:application/features/mano/presentation/controllers/book_controller.dart';
 import 'package:application/injection_container.dart';
 import 'package:application/shared/utils/extensions.dart';
-import 'package:application/shared/widgets/responsive.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_space/flutter_space.dart';
 import 'package:go_router/go_router.dart';
 import 'package:m3e_slider/m3e_slider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:turnable_page/turnable_page.dart';
 
 class ReadPage extends StatefulWidget {
   final MediaProps props;
@@ -26,6 +26,9 @@ class _ReadPageState extends State<ReadPage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late final _booksController = sl<BookController>();
   late double width = context.screen.width - (context.isMobile ? 0 : 70);
+  double saturation = 0;
+  double brightness = 0;
+  double hue = 0;
 
   void resize(double size) {
     setState(() => width = size.clamp(100, context.screen.width - (context.isMobile ? 0 : 70)));
@@ -49,71 +52,39 @@ class _ReadPageState extends State<ReadPage> {
 
       final chapters = chaptersState.value ?? _booksController.fakeChapters;
       final chapter = chapterState.value ?? _booksController.fakeChapter;
+      final pages = chapter.pages;
       return Scaffold(
         key: _scaffoldKey,
         endDrawer: _drawer(chapters),
         extendBodyBehindAppBar: true,
         extendBody: true,
-        body: Skeletonizer(
-          enabled: chapterState.isLoading,
-          child: PlatformBuilder(
-            desktopBuilder: (context, isMobile) => Row(
-              crossAxisAlignment: .center,
-              mainAxisAlignment: .center,
-              children: [
-                Expanded(child: pagesView(chapter)),
-                Padding(
-                  padding: .all(10),
-                  child: Container(
-                    decoration: BoxDecoration(color: context.colors.primaryContainer, borderRadius: .circular(100)),
-                    width: 60,
-                    padding: .all(7),
-                    child: Column(
-                      spacing: 10,
-                      crossAxisAlignment: .center,
-                      mainAxisAlignment: .center,
-                      children: _buttons(chapter),
-                    ),
-                  ),
-                ),
-              ],
+        persistentFooterButtons: _buttons(chapter),
+        persistentFooterDecoration: BoxDecoration(),
+        body: LayoutBuilder(
+          builder: (context, size) => TurnablePage(
+            pageCount: pages.length,
+            pageCacheExtent: 10,
+            aspectRatio: size.maxWidth / size.maxHeight,
+            autoResponseSize: true,
+            settings: FlipSettings(
+              enableZoom: true,
+              enableDoubleTapZoom: false,
+              cornerTriggerAreaSize: 200,
+              keyboardNavigation: true,
+              pageViewMode: .auto,
+              peekOnOpen: true,
+              showCover: true,
+              cornerHoverSize: 20,
+              pageBackgroundColor: context.colors.surface,
+              centerShadowColor: context.colors.surfaceBright,
+              flipOnTap: true,
+              hardCover: true,
             ),
-            mobileBuilder: (context, isMobile) => Stack(
-              fit: .passthrough,
-              children: [
-                pagesView(chapter),
-                Positioned(
-                  bottom: 10,
-                  left: 10,
-                  right: 10,
-                  child: Container(
-                    decoration: BoxDecoration(color: context.colors.primaryContainer, borderRadius: .circular(100)),
-                    width: 60,
-                    padding: .all(7),
-                    child: Row(spacing: 10, crossAxisAlignment: .center, mainAxisAlignment: .center, children: _buttons(chapter)),
-                  ),
-                ),
-              ],
-            ),
+            builder: (context, pageIndex, size) {
+              final page = pages[pageIndex];
+              return CachedNetworkImage(height: page.height.toDouble(), width: page.width.toDouble(), imageUrl: page.imageUrl);
+            },
           ),
-        ),
-      );
-    },
-  );
-
-  Widget pagesView(ManoChapter chapter) => ListView.builder(
-    itemCount: chapter.pages.length,
-    addRepaintBoundaries: true,
-    itemBuilder: (context, index) {
-      final page = chapter.pages[index];
-      final aspect = page.width / page.height;
-      return Center(
-        child: CachedNetworkImage(
-          width: width,
-          height: width / aspect,
-          imageUrl: page.imageUrl,
-          fit: .contain,
-          alignment: .center,
         ),
       );
     },
@@ -121,7 +92,6 @@ class _ReadPageState extends State<ReadPage> {
 
   List<Widget> _buttons(ManoChapter chapter) => [
     IconButton.filled(onPressed: context.pop, icon: Icon(Icons.close)),
-    Spacer(flex: 5),
     IconButton.filled(
       onPressed: () {},
       icon: Text(chapter.chapterNumber.toString(), style: TextStyle(color: context.colors.onPrimaryFixed)),
@@ -136,9 +106,6 @@ class _ReadPageState extends State<ReadPage> {
       ),
       icon: Icon(Icons.settings),
     ),
-    Space(10),
-    IconButton.filled(onPressed: () => resize(width + 30), icon: Icon(Icons.zoom_in)),
-    IconButton.filled(onPressed: () => resize(width - 30), icon: Icon(Icons.zoom_out)),
   ];
 
   Widget _drawer(List<ManoChapter> chapters) => Drawer(
@@ -163,14 +130,143 @@ class _ReadPageState extends State<ReadPage> {
         crossAxisAlignment: .start,
         spacing: 5,
         children: [
-          Text("Kontrast", style: context.textTheme.titleMedium),
-          M3ESlider(value: 0.2, decoration: dec, min: -50, max: 50, onChanged: (value) {}),
-          Text("Yorqinlik", style: context.textTheme.titleMedium),
-          M3ESlider(value: 0.6, decoration: dec, min: 0, max: 100, onChanged: (value) {}),
-          Text("Ajratish", style: context.textTheme.titleMedium),
-          M3ESlider(value: 0.9, decoration: dec, min: 0, max: 100, onChanged: (value) {}),
+          Text("Saturation", style: context.textTheme.titleMedium),
+          M3ESlider(
+            value: saturation,
+            decoration: dec,
+            min: -50,
+            max: 50,
+            onChanged: (value) => setState(() => saturation = value),
+          ),
+          Text("Brightness", style: context.textTheme.titleMedium),
+          M3ESlider(
+            value: brightness,
+            decoration: dec,
+            min: 0,
+            max: 100,
+            onChanged: (value) => setState(() => brightness = value),
+          ),
+          Text("hue", style: context.textTheme.titleMedium),
+          M3ESlider(value: hue, decoration: dec, min: 0, max: 100, onChanged: (value) => setState(() => hue = value)),
         ],
       ),
     );
+  }
+}
+
+class ColorFilterGenerator {
+  static Widget imageFilter({double brightness = 0.0, double saturation = 0.0, double hue = 0.0, required Widget child}) {
+    return ColorFiltered(
+      colorFilter: ColorFilter.matrix(ColorFilterGenerator.brightnessAdjustMatrix(value: brightness)),
+      child: ColorFiltered(
+        colorFilter: ColorFilter.matrix(ColorFilterGenerator.saturationAdjustMatrix(value: saturation)),
+        child: ColorFiltered(
+          colorFilter: ColorFilter.matrix(ColorFilterGenerator.hueAdjustMatrix(value: hue)),
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  static List<double> hueAdjustMatrix({double value = 0.0}) {
+    value = value * pi;
+
+    if (value == 0) return [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+
+    double cosVal = cos(value);
+    double sinVal = sin(value);
+    double lumR = 0.213;
+    double lumG = 0.715;
+    double lumB = 0.072;
+
+    return List<double>.from(<double>[
+      (lumR + (cosVal * (1 - lumR))) + (sinVal * (-lumR)),
+      (lumG + (cosVal * (-lumG))) + (sinVal * (-lumG)),
+      (lumB + (cosVal * (-lumB))) + (sinVal * (1 - lumB)),
+      0,
+      0,
+      (lumR + (cosVal * (-lumR))) + (sinVal * 0.143),
+      (lumG + (cosVal * (1 - lumG))) + (sinVal * 0.14),
+      (lumB + (cosVal * (-lumB))) + (sinVal * (-0.283)),
+      0,
+      0,
+      (lumR + (cosVal * (-lumR))) + (sinVal * (-(1 - lumR))),
+      (lumG + (cosVal * (-lumG))) + (sinVal * lumG),
+      (lumB + (cosVal * (1 - lumB))) + (sinVal * lumB),
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]).map((i) => i.toDouble()).toList();
+  }
+
+  static List<double> brightnessAdjustMatrix({double value = 0.0}) {
+    if (value <= 0) {
+      value = value * 255;
+    } else {
+      value = value * 100;
+    }
+
+    if (value == 0) return [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+
+    return List<double>.from(<double>[
+      1,
+      0,
+      0,
+      0,
+      value,
+      0,
+      1,
+      0,
+      0,
+      value,
+      0,
+      0,
+      1,
+      0,
+      value,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]).map((i) => i.toDouble()).toList();
+  }
+
+  static List<double> saturationAdjustMatrix({double value = 0.0}) {
+    value = value * 100;
+
+    if (value == 0) return [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+
+    double x = ((1 + ((value > 0) ? ((3 * value) / 100) : (value / 100)))).toDouble();
+    double lumR = 0.3086;
+    double lumG = 0.6094;
+    double lumB = 0.082;
+
+    return List<double>.from(<double>[
+      (lumR * (1 - x)) + x,
+      lumG * (1 - x),
+      lumB * (1 - x),
+      0,
+      0,
+      lumR * (1 - x),
+      (lumG * (1 - x)) + x,
+      lumB * (1 - x),
+      0,
+      0,
+      lumR * (1 - x),
+      lumG * (1 - x),
+      (lumB * (1 - x)) + x,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+    ]).map((i) => i.toDouble()).toList();
   }
 }

@@ -33,6 +33,12 @@ class _MediaPageState extends State<MediaPage> {
     _mediaController.getFullMedia(widget.mediaProps);
   }
 
+  // @override0
+  // void dispose() {
+  //   _mediaController.dispose();
+  //   super.dispose();
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

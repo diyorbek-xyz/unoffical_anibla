@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:application/features/anibla/data/enums/media_type.dart';
 import 'package:application/features/anibla/data/models/props/media_props.dart';
 import 'package:application/features/player/data/model/player_props.dart';
@@ -23,6 +22,7 @@ class WatchPage extends StatefulWidget {
 class _WatchPageState extends State<WatchPage> {
   late final _mediaController = sl<MediaController>();
   late final _playerController = sl<PlayerController>();
+
   late final EffectCleanup _cleanup;
 
   Future<void> initialize() async {
@@ -33,8 +33,7 @@ class _WatchPageState extends State<WatchPage> {
     if (widget.props.type.isSerie) {
       final episode = episodes.firstWhere((e) => e.key == widget.props.chapterKey, orElse: () => episodes.first);
       await initSerie(anime, episode);
-    }
-    if (widget.props.type.isMovie) {
+    } else {
       await initMovie(anime);
     }
   }
@@ -72,11 +71,11 @@ class _WatchPageState extends State<WatchPage> {
   @override
   void dispose() {
     _cleanup();
+    // _mediaController.dispose();
+    // _playerController.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return VideoPlayer(isPage: true);
-  }
+  Widget build(BuildContext context) => VideoPlayer();
 }

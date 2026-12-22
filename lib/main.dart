@@ -23,7 +23,7 @@ class MainApp extends StatelessWidget {
     themeMode: .system,
     darkTheme: AppThemes.darkTheme,
     theme: AppThemes.lightTheme,
-    scrollBehavior: MaterialScrollBehavior().copyWith(scrollbars: false, physics: .bouncing()),
+    scrollBehavior: MaterialScrollBehavior().copyWith(scrollbars: false, physics: .clamping()),
     builder: (_, child) => KeyboardShortcuts(config, child!),
   );
 }

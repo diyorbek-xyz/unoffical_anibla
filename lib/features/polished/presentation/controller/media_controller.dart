@@ -138,7 +138,9 @@ class MediaController {
   }
 
   //! chapter medias
-  Future<Video?> getVideo(String streamUrl) async {
+  Future<Video?> getVideo(String key) async {
+    final streamUrl = chapters.value.value.where((element) => element.key == key).singleOrNull?.mediaUrl;
+    if (streamUrl == null) return null;
     debugPrint('fetching stream | $streamUrl');
     chapterVideo.setLoading(true);
     final either = await _episodeRepository.getVideo(streamUrl.replaceFirst("/anibla.uz/", "/media.anibla.uz/"));
@@ -172,14 +174,11 @@ class MediaController {
   }
 
   void openMedia(BuildContext context, {String? chapterKey, String? seasonKey}) {
-    print("object");
     final mediaValue = media.value.value;
     final seasonValue = seasons.value.value?.first;
     final chapterValue = chapters.value.value.firstOrNull;
     if (mediaValue == null) return;
-    print(mediaValue);
     final mediaType = mediaValue.type;
-    print(mediaType);
     if (mediaType.isSerie && ((seasonValue == null && seasonKey == null) || (chapterValue == null && chapterKey == null))) return;
     final pagePath = mediaValue.type.isAnime ? "watch" : "read";
     final firstKey = mediaValue.key;

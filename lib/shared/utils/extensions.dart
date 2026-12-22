@@ -41,7 +41,6 @@ extension DateFormatting on DateTime {
   String formatWeekday() => toBeginningOfSentenceCase(DateFormat("EEEE", "uz-UZ").format(this));
   String formatTime() => DateFormat(DateFormat.HOUR24_MINUTE, 'uz-UZ').format(this);
   List<DateTime> getWeekDays() => List.generate(7, (index) => add(Duration(days: index)));
-
   String formatDynamicWeeks() {
     final today = DateTime.now();
     final tomorrow = today.add(Duration(days: 1));
@@ -79,6 +78,13 @@ extension DurationFormatting on Duration {
         : "";
     final formatted = "$misc$other";
     return formatted;
+  }
+
+  String formatString() {
+    final hour = inHours - (inDays * 24).floor();
+    final minutes = inMinutes - (inHours * 60).floor();
+    final seconds = inSeconds - (inMinutes * 60).floor();
+    return "$hour:$minutes:$seconds";
   }
 }
 
@@ -160,5 +166,31 @@ extension MapConverter on Map<String, String> {
     if (value.toLowerCase() == 'false') return false;
     if (value.toLowerCase() == 'null') return null;
     return num.tryParse(value) ?? value;
+  }
+}
+
+class M3EBorderRadius {
+  static BorderRadiusGeometry fromGrid({
+    required int rows,
+    required Radius inner,
+    required Radius outer,
+    required int offset,
+    required int total,
+  }) {
+    final cols = (total / rows).ceil();
+    final isYFull = total % rows == 0;
+    final isXFull = total > rows;
+    final isTopLeft = offset == 1;
+    final isTopRight = (offset % rows == 0 && (offset / rows).floor() == 1) || (!isXFull && offset == total);
+    final isBottomRight =
+        (offset % rows == 0 && (offset / rows).floor() == (cols - (isYFull ? 0 : 1)) || (!isYFull && offset == total));
+    final isBottomLeft = offset % rows == 1 && (offset / rows).floor() == (cols - 1);
+
+    BorderRadiusGeometry borderRadius = .all(inner);
+    if (isTopLeft) borderRadius = borderRadius.add(.only(topLeft: outer));
+    if (isTopRight) borderRadius = borderRadius.add(.only(topRight: outer));
+    if (isBottomLeft) borderRadius = borderRadius.add(.only(bottomLeft: outer));
+    if (isBottomRight) borderRadius = borderRadius.add(.only(bottomRight: outer));
+    return borderRadius;
   }
 }

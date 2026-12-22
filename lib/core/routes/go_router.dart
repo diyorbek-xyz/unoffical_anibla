@@ -1,9 +1,9 @@
 import 'package:application/features/anibla/presentation/pages/media_page.dart';
+import 'package:application/features/anibla/presentation/pages/search_page.dart';
 import 'package:application/features/anibla/presentation/wrappers/profile_wrapper.dart';
 import 'package:application/features/anibla/presentation/pages/watch_page.dart';
 import 'package:application/features/auth/presentation/pages/login_page.dart';
-import 'package:application/features/anibla/presentation/pages/explore_page.dart';
-import 'package:application/features/anibla/presentation/pages/main_page.dart';
+import 'package:application/features/anibla/presentation/pages/main_layout.dart';
 import 'package:application/features/anibla/presentation/pages/saveds_page.dart';
 import 'package:application/features/mano/presentation/pages/manga_page.dart';
 import 'package:application/features/mano/presentation/pages/novel_page.dart';
@@ -35,7 +35,7 @@ GoRouter routerConfig(String initial) => GoRouter(
           ],
         ),
         StatefulShellBranch(
-          routes: [GoRoute(path: '/explore', name: "explore", builder: (context, state) => const ExplorePage())],
+          routes: [GoRoute(path: '/explore', name: "explore", builder: (context, state) => const SearchPage())],
         ),
         StatefulShellBranch(
           routes: [GoRoute(path: '/saved', name: "saved", builder: (context, state) => const SavedsPage())],
@@ -57,7 +57,11 @@ GoRouter routerConfig(String initial) => GoRouter(
       ],
     ),
     GoRoute(name: "media", path: "/media", builder: (context, state) => MediaPage(.fromJson(state.uri.queryParameters))),
-    GoRoute(name: "watch", path: "/watch", builder: (context, state) => WatchPage(.fromJson(state.uri.queryParameters))),
+    GoRoute(
+      name: "watch",
+      path: "/watch",
+      builder: (context, state) => WatchPage(.new(type: .comics, mediaKey: "")),
+    ),
     GoRoute(name: "read", path: "/read", builder: (context, state) => ReadPage(.fromJson(state.uri.queryParameters))),
     GoRoute(name: "media-list", path: "/media-list", builder: (context, state) => MediasList.fromRoute(state)),
     GoRoute(name: "login", path: "/login", builder: (context, state) => const LoginPage()),

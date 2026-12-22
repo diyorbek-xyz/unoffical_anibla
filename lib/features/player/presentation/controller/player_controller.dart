@@ -132,18 +132,15 @@ class PlayerController {
       _loadingUrl = null;
     }
   }
-
   Future<void> precache(String url, [bool download = true]) async {
     // final video = await videoApi.getVideo(url);
     // await VideoCaching.precache(video.data.file, downloadNow: download, cacheSegments: 5);
   }
-
   Future<void> reload() async {
     final s = _currentStream.value;
     if (s == null) return;
     await init(s);
   }
-
   Future<void> _notify() async {
     if (Platform.isLinux) {
       await mpris?.dispose();
@@ -160,7 +157,6 @@ class PlayerController {
       );
     }
   }
-
   void _pushMprisMetadata(Duration length) {
     final info = _currentStream.value;
     if (mpris == null || info == null) return;
@@ -181,7 +177,6 @@ class PlayerController {
       ..canGoNext = false
       ..canGoPrevious = false;
   }
-
   void _subscribeStreams() {
     if (_isSubscribed) return;
     _isSubscribed = true;
@@ -204,7 +199,6 @@ class PlayerController {
       ).sampleTime(Durations.extralong4).distinct().listen(_positionStream),
     ]);
   }
-
   void _positionStream((Duration, Duration) progress) {
     final (time, buffer) = progress;
     final skip = _skipPosition.value;
@@ -217,7 +211,6 @@ class PlayerController {
     _hasIntro.value = hasIntro;
     if (time.inSeconds % 5 == 0) saveTimeline(time);
   }
-
   Future<void> setOldTimeline([String? fileUrl]) async {
     final url = fileUrl ?? _currentStream.value?.url;
     if (url == null) return;
@@ -229,18 +222,15 @@ class PlayerController {
       await seek(time.progress);
     }
   }
-
   Future<void> saveTimeline([Duration? time]) async {
     final adjusted = (time ?? player.state.position) - const Duration(seconds: 3);
     final safeProgress = adjusted.isNegative ? Duration.zero : adjusted;
     await timeline.saveTimeline(_currentStream.value!.url, TimelineModel(progress: safeProgress, duration: _duration.value));
   }
-
   Future<void> skipIntro() async {
     if (_skipPosition.isEmpty) return;
     await player.seek(Duration(seconds: _skipPosition.value.last));
   }
-
   Future<void> toggleFullscreen(BuildContext context) async {
     if (_isFullscreen.value) {
       _isFullscreen.value = false;
@@ -250,19 +240,16 @@ class PlayerController {
       await Utils.enterFullScreen();
     }
   }
-
   Future<void> skip(Duration step) async {
     final current = player.state.position;
     final time = (current + step).clamp(Duration(seconds: 0), _duration.value);
-    seek(time);
+    await seek(time);
   }
-
   Future<void> seek(Duration time) async {
     await player.seek(time);
     await saveTimeline(time);
     mpris?.position = time;
   }
-
   Future<void> toggleMute() async => player.state.volume == 0 ? setVolume(_volume.value) : mute();
   Future<void> mute() async => await player.setVolume(0);
   Future<void> setVolume(double volume) async => await player.setVolume(volume.clamp(0, 100).toDouble());
@@ -272,19 +259,16 @@ class PlayerController {
     mpris?.playbackStatus = MPRISPlaybackStatus.playing;
     await player.play();
   }
-
   Future<void> pause() async {
     mpris?.playbackStatus = MPRISPlaybackStatus.paused;
     await player.pause();
   }
-
-  void closeError() => playerStatus.set(.init);
   Future<void> togglePlay() async => player.state.playing ? await pause() : await play();
-
   Future<void> setResolution(VideoTrack track) async => await player.setVideoTrack(track);
   Future<void> setAudio(Rendition track) async =>
       await player.setAudioTrack(AudioTrack.uri(track.url.toString(), title: track.name, language: track.format.language));
   void setFit(BoxFit fit) => _playerFit.set(fit);
+  void closeError() => playerStatus.set(.init);
   void toggleFit() => switch (_playerFit.value) {
     BoxFit.contain => setFit(BoxFit.cover),
     BoxFit.cover => setFit(BoxFit.fill),

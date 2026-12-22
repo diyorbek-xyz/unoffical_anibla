@@ -30,7 +30,6 @@ class _PolishedHomePageState extends State<PolishedHomePage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SingleChildScrollView(
-      padding: .all(5),
       child: Column(
         spacing: 5,
         children: [

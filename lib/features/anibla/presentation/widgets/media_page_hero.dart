@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
 import 'package:application/shared/utils/base_url.dart';
+import 'package:application/shared/utils/extensions.dart';
 import 'package:application/shared/widgets/image.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,10 +45,11 @@ class MediaPageHero extends StatelessWidget {
         collapsedHeight: kTextTabBarHeight + kToolbarHeight + MediaQuery.paddingOf(context).top,
         title: Text(title),
         bottom: TabBar(
-          tabAlignment: TabAlignment.center,
-          isScrollable: true,
+          tabAlignment: context.isMobile ? .fill : .center,
+          isScrollable: !context.isMobile,
           dividerHeight: 0,
           indicatorWeight: 3,
+          indicatorSize: .tab,
           tabs: tabs.map((e) => Tab(text: e)).toList(),
         ),
         flexibleSpace: FlexibleSpaceBar(

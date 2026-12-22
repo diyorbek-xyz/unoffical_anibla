@@ -13,9 +13,16 @@ class AppThemes {
     useSystemColors: true,
     fontFamily: GoogleFonts.googleSansFlex().fontFamily,
     pageTransitionsTheme: pageTransitions,
+    filledButtonTheme: FilledButtonThemeData(variant: .material3Expressive),
+    elevatedButtonTheme: ElevatedButtonThemeData(variant: .material3Expressive),
+    outlinedButtonTheme: OutlinedButtonThemeData(variant: .material3Expressive),
+    iconButtonTheme: IconButtonThemeData(variant: .material3Expressive),
+    textButtonTheme: TextButtonThemeData(variant: .material3Expressive),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(variant: .material3Expressive),
     splashColor: colorScheme.primary.withAlpha(25),
     highlightColor: colorScheme.primary.withAlpha(25),
     hoverColor: colorScheme.primary.withAlpha(25),
+    searchBarTheme: SearchBarThemeData(constraints: const BoxConstraints(minWidth: 0.0, maxWidth: 800.0, minHeight: 56.0)),
   );
 
   static const pageTransitions = PageTransitionsTheme(

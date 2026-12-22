@@ -52,10 +52,9 @@ dependencies:
     mpris_service:
         git:
             url: https://github.com/alexmercerind/mpris_service.git
-    turnable_page: ^1.1.0
-    book_page_flip: ^0.1.0
-    page_flip_view: ^0.5.2
+    turnable_page: ^2.3.0
     flutter_space: ^0.0.2
+    adaptive_scaffold_plus: ^1.1.1
 
 dev_dependencies:
     flutter_test:

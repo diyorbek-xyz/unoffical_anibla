@@ -53,18 +53,17 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                     type: .transparency,
                     child: ListView.builder(
                       physics: context.isMobile ? NeverScrollableScrollPhysics() : null,
-                      padding: .all(5),
                       addRepaintBoundaries: true,
                       itemCount: data.length,
                       itemBuilder: (context, index) {
                         final item = data[index];
                         return ListTile(
-                          shape: RoundedRectangleBorder(borderRadius: .circular(12)),
+                          contentPadding: .symmetric(horizontal: 10, vertical: 2),
+                          minVerticalPadding: 0,
                           leading: Ink(
                             width: 50,
-                            height: 50,
                             decoration: BoxDecoration(
-                              borderRadius: .circular(12),
+                              borderRadius: .circular(10),
                               image: DecorationImage(image: imageProviderFallback(addBaseUrl(item.thumbnail)), fit: .cover),
                             ),
                           ),
@@ -76,7 +75,7 @@ class _HistoryWidgetState extends State<HistoryWidget> {
                               chapterKey: item.episodeId,
                             ).toJson(),
                           ),
-                          title: Text(item.titleUz, maxLines: 2, style: TextStyle(overflow: .ellipsis)),
+                          title: Text(item.titleUz, maxLines: 1, style: TextStyle(overflow: .ellipsis)),
                           subtitle: Text("${item.seasonNumber}-fasl ${item.episodeNumber}-qism"),
                           trailing: CircularProgressIndicator(value: item.currentTime / item.duration, year2023: false),
                         );

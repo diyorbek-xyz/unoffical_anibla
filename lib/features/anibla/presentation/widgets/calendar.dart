@@ -26,7 +26,7 @@ class Calendar extends StatelessWidget {
           builder: (context, state) {
             final isMobile = MediaQuery.of(context).size.width < MOBILE_WIDTH;
             final isLoading = state is! CalendarWeeklySuccess;
-            final fake = List.generate(7, (index) => Premieres());
+            final fake = List.generate(7, (index) => Premieres(premieres: List.generate(2, (index) => .new(),)));
             final data = isLoading ? fake : state.data;
             final outerRadius = Radius.circular(20);
             final innerRadius = Radius.circular(5);

@@ -127,7 +127,7 @@ class _VideoPlayerState extends State<VideoPlayer> {
     dependencies: [controller.playerFit],
     builder: (context) => PlayerScope(
       controller: controller,
-      child: Video(fit: controller.playerFit.value, controller: controller.controller, controls: (_) => controlsBuilder()),
+      child: Video(fit: controller.playerFit.value, controller: controller.controller, controls: (st) => controlsBuilder()),
     ),
   );
 

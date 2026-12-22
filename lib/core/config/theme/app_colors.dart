@@ -1,12 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
-  static final primary = const Color(0xFFFFAE00);
+  static final primary = const Color(0xFF5CD5FB);
   static final secondary = Colors.green;
-  static final darkBackground = Color(0xFF202028);
-  static final darkForeground = Color(0xFFFFFEE8);
-  static final lightBackground = Color(0xFFFFFEE8);
-  static final lightForeground = Color(0xFF202028);
 
   static final darkColorScheme = ColorScheme.fromSeed(seedColor: primary, secondary: secondary, brightness: Brightness.dark);
   static final lightColorScheme = ColorScheme.fromSeed(seedColor: primary, secondary: secondary, brightness: Brightness.light);
