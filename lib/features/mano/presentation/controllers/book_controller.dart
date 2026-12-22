@@ -3,7 +3,7 @@ import 'package:application/features/mano/data/models/data/mano_chapter.dart';
 import 'package:application/features/mano/data/models/main/book.dart';
 import 'package:application/features/mano/data/models/request/books_query.dart';
 import 'package:application/features/mano/data/models/request/chapter_request.dart';
-import 'package:application/features/mano/domain/repository/book_repository.dart';
+import 'package:application/features/mano/data/repository/book_repository.dart';
 import 'package:application/shared/controller/paginated_signal.dart';
 import 'package:application/shared/controller/signal_state.dart';
 import 'package:application/shared/utils/extensions.dart';

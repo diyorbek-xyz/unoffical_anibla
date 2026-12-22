@@ -3,7 +3,7 @@ import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/features/anibla/data/enums/media_type.dart';
 import 'package:application/features/player/data/model/player_props.dart';
 import 'package:application/features/player/presentation/controller/player_controller.dart';
-import 'package:application/features/polished/presentation/controller/media_controller.dart';
+import 'package:application/features/polished/controller/media_controller.dart';
 import 'package:application/features/polished/view_models/media/chapter_view.dart';
 import 'package:application/injection_container.dart';
 import 'package:material_ui/material_ui.dart';

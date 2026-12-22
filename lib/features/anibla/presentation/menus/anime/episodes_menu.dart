@@ -1,7 +1,7 @@
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
 import 'package:application/features/mano/data/models/request/chapter_request.dart';
-import 'package:application/features/polished/presentation/controller/media_controller.dart';
+import 'package:application/features/polished/controller/media_controller.dart';
 import 'package:application/features/polished/view_models/media/chapter_view.dart';
 import 'package:application/injection_container.dart';
 import 'package:application/shared/widgets/error.dart';

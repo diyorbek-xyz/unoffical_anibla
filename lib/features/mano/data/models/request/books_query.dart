@@ -1,8 +1,8 @@
 import 'package:application/features/anibla/data/enums/media_type.dart';
-import 'package:application/features/anibla/data/models/helper/localized.dart';
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
+import 'package:application/shared/models/localized.dart';
+import 'package:application/shared/models/pagination.dart';
 import 'package:application/features/mano/data/models/converter/list_converter.dart';
-import 'package:application/features/mano/data/models/enum/sort_type.dart';
+import 'package:application/features/mano/data/enum/sort_type.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'books_query.g.dart';

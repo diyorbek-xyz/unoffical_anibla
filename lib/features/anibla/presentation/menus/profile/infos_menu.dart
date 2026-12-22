@@ -1,5 +1,5 @@
-import 'package:application/features/anibla/data/view_model/profile_view.dart';
 import 'package:application/features/anibla/presentation/dialogs/edit_name.dart';
+import 'package:application/features/polished/view_models/data/profile_view.dart';
 import 'package:application/shared/widgets/list.dart';
 import 'package:material_ui/material_ui.dart';
 

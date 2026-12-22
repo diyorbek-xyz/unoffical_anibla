@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/props/media_props.dart';
+import 'package:application/features/anibla/data/middle_models/props/media_props.dart';
 import 'package:application/features/polished/view_models/data/notification_view.dart';
 import 'package:application/shared/image_provider/fallback_provider.dart';
 import 'package:application/shared/widgets/list.dart';

@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/helper/localized.dart';
+import 'package:application/shared/models/localized.dart';
 import 'package:application/features/anibla/data/models/main/season.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

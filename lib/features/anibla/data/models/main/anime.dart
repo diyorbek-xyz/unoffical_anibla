@@ -3,7 +3,7 @@ import 'package:application/shared/utils/base_url.dart';
 import 'package:application/features/anibla/data/enums/media_type.dart';
 import 'package:application/features/anibla/data/models/data/creator.dart';
 import 'package:application/features/anibla/data/models/data/genre.dart';
-import 'package:application/features/anibla/data/models/helper/localized.dart';
+import 'package:application/shared/models/localized.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 

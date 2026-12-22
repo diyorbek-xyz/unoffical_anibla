@@ -1,15 +1,15 @@
-import 'package:application/features/anibla/presentation/pages/media_page.dart';
-import 'package:application/features/anibla/presentation/pages/search_page.dart';
-import 'package:application/features/anibla/presentation/wrappers/profile_wrapper.dart';
-import 'package:application/features/anibla/presentation/pages/watch_page.dart';
+import 'package:application/core/config/theme/app_colors.dart';
+import 'package:application/features/polished/pages/media_page.dart';
+import 'package:application/features/polished/wrappers/profile_wrapper.dart';
+import 'package:application/features/polished/pages/watch_page.dart';
 import 'package:application/features/auth/presentation/pages/login_page.dart';
-import 'package:application/features/anibla/presentation/pages/main_layout.dart';
-import 'package:application/features/anibla/presentation/pages/saveds_page.dart';
+import 'package:application/features/polished/pages/main_layout.dart';
 import 'package:application/features/mano/presentation/pages/manga_page.dart';
 import 'package:application/features/mano/presentation/pages/novel_page.dart';
 import 'package:application/features/mano/presentation/pages/read_page.dart';
-import 'package:application/features/polished/presentation/pages/home.dart';
-import 'package:application/features/polished/presentation/pages/medias_list.dart';
+import 'package:application/features/polished/pages/home_page.dart';
+import 'package:application/features/polished/pages/medias_page.dart';
+import 'package:application/features/polished/pages/search_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,7 +38,13 @@ GoRouter routerConfig(String initial) => GoRouter(
           routes: [GoRoute(path: '/explore', name: "explore", builder: (context, state) => const SearchPage())],
         ),
         StatefulShellBranch(
-          routes: [GoRoute(path: '/saved', name: "saved", builder: (context, state) => const SavedsPage())],
+          routes: [
+            GoRoute(
+              path: '/saved',
+              name: "saved",
+              builder: (context, state) => Container(color: context.colors.error),
+            ),
+          ],
         ),
         StatefulShellBranch(
           routes: [
@@ -63,7 +69,7 @@ GoRouter routerConfig(String initial) => GoRouter(
       builder: (context, state) => WatchPage(.new(type: .comics, mediaKey: "")),
     ),
     GoRoute(name: "read", path: "/read", builder: (context, state) => ReadPage(.fromJson(state.uri.queryParameters))),
-    GoRoute(name: "media-list", path: "/media-list", builder: (context, state) => MediasList.fromRoute(state)),
+    GoRoute(name: "media-list", path: "/media-list", builder: (context, state) => MediasPage.fromRoute(state)),
     GoRoute(name: "login", path: "/login", builder: (context, state) => const LoginPage()),
     GoRoute(name: "p-home", path: "/p-home", builder: (context, state) => const PolishedHomePage()),
   ],

@@ -1,10 +1,10 @@
 import 'package:application/core/network/clients/anibla_client.dart';
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
-import 'package:application/features/anibla/data/models/response/history_response.dart';
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
+import 'package:application/features/anibla/data/middle_models/response/history_response.dart';
 import 'package:application/shared/models/api_response.dart';
 import 'package:application/features/anibla/data/models/local/saved_anime.dart';
 import 'package:application/features/anibla/data/models/main/anime.dart';
-import 'package:application/features/anibla/data/models/response/big_response.dart';
+import 'package:application/features/anibla/data/middle_models/response/big_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 

@@ -1,7 +1,7 @@
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
 import 'package:application/features/anibla/data/models/data/history_item.dart';
 import 'package:application/features/anibla/data/models/main/anime.dart';
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
-import 'package:application/features/anibla/domain/repositories/anime_repository.dart';
+import 'package:application/features/anibla/data/repositories/anime_repository.dart';
 import 'package:application/shared/controller/paginated_signal.dart';
 import 'package:application/shared/controller/signal_state.dart';
 import 'package:application/shared/utils/extensions.dart';

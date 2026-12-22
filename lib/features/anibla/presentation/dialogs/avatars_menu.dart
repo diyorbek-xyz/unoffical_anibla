@@ -2,7 +2,7 @@ import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
 import 'package:application/features/anibla/data/models/misc/avatar.dart';
 import 'package:application/features/anibla/presentation/controllers/profile_controller.dart';
-import 'package:application/features/anibla/presentation/static/avatars.dart';
+import 'package:application/features/anibla/data/source/static/avatars.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';

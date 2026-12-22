@@ -1,21 +1,21 @@
 import 'dart:io';
-import 'package:application/core/network/clients/anibla_client.dart';
-import 'package:application/core/network/resources/errors.dart';
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/clients/neutral_client.dart';
+import 'package:application/core/network/errors/errors.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:application/features/auth/data/source/local/auth_storage.dart';
 import 'package:application/shared/utils/device_info.dart';
-import 'package:application/injection_container.dart';
-import 'package:application/core/network/interceptors/error_interceptor.dart';
 import 'package:dio/dio.dart';
 
 class AuthInterceptor extends Interceptor {
-  final _storage = sl<AuthStorage>();
+  final AuthStorage _storage;
+  final NeutralClient _client;
+  const AuthInterceptor(this._client, this._storage);
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     final token = await _storage.getAniblaTokens();
     final staticToken =
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmE2OWFlNzJhODA0YmNkOTZmYjY3N2M2IiwidG9rZW5faWQiOiJhMjA2NTA2Yy1iMjgzLTQzMmMtYTdkNi1hMWVhZTk3ZmI0YjUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk2Nzk2NzA1LCJleHAiOjE3OTgwMDYzMDV9.AHy2Jgf24zToovEN3uCSQyffPuWnOTQidaB1tk482Nk";
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNmIyYTg0YmJmMTNhMjA0ZjdhZjg0MmRhIiwidG9rZW5faWQiOiI0OTVkM2I5Zi0zMzcyLTQ2ZDctYjE2MC05YzU1MTU2NjJmYmUiLCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzk3OTQ4NjAzLCJleHAiOjE3OTkxNTgyMDN9.jmKQh34tzydhzwnfGTCuoRi73ZtUyMYkAIz164wVQIQ";
     final newOptions = await setHeaders(options, token?.accessToken ?? staticToken);
     handler.next(newOptions);
   }
@@ -26,11 +26,8 @@ class AuthInterceptor extends Interceptor {
       try {
         final refreshToken = await _storage.getAniblaTokens();
         if (refreshToken == null) return handler.next(err);
-        final dio = Dio(sl<AniblaClient>().options);
-        dio.interceptors.add(ErrorInterceptor());
-
         final options = await setHeaders(err.requestOptions, refreshToken.refreshToken);
-        final response = await dio.fetch(options);
+        final response = await _client.fetch(options);
         return handler.resolve(response);
       } on DioException catch (err) {
         await _storage.clearAniblaTokens();

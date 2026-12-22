@@ -1,4 +1,4 @@
-import 'package:application/features/mano/data/models/enum/notification.dart';
+import 'package:application/features/mano/data/enum/notification.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'mano_notification.g.dart';

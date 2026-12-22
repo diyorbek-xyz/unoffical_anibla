@@ -1,4 +1,4 @@
-import 'package:application/core/network/clients/mano_client.dart';
+import 'package:application/core/network/paths/anibla_path.dart';
 
 List<String> addBaseUrlAsList(List<dynamic>? list) {
   if (list == null) return [];
@@ -10,17 +10,17 @@ String addBaseUrl(String? path) {
   if (path.contains('profile_not_found.png')) {
     return "https://i.pinimg.com/736x/15/0f/a8/150fa8800b0a0d5633abc1d1c4db3d87.jpg";
   }
-  if (path.startsWith(AMEDIA_URL) || path.startsWith("https:")) {
+  if (path.startsWith(AniblaPath.imageBaseUrl) || path.startsWith("https:")) {
     return path;
   } else if (path.startsWith("/")) {
-    return AMEDIA_URL + path;
+    return AniblaPath.imageBaseUrl + path;
   } else {
-    return "$AMEDIA_URL/$path";
+    return "${AniblaPath.imageBaseUrl}/$path";
   }
 }
 
 bool hasBaseUrl(String? path) {
-  return (path?.contains(AMEDIA_URL) ?? false) || (path?.startsWith("https:") ?? false);
+  return (path?.contains(AniblaPath.imageBaseUrl) ?? false) || (path?.startsWith("https:") ?? false);
 }
 
 bool isUsable(String? path) {

@@ -5,30 +5,28 @@ import 'package:application/core/network/interceptors/mano_interceptor.dart';
 import 'package:application/features/anibla/data/models/main/anibla_profile.dart';
 import 'package:application/features/anibla/presentation/controllers/anime_feed_controller.dart';
 import 'package:application/features/anibla/presentation/controllers/comment_controller.dart';
+import 'package:application/features/anibla/presentation/controllers/timer_controller.dart';
 import 'package:application/features/mano/data/models/main/book.dart';
-import 'package:application/features/mano/data/repository/book_repository_impl.dart';
-import 'package:application/features/mano/data/repository/mano_profile_repo_impl.dart';
+import 'package:application/features/mano/data/repository/book_repository.dart';
+import 'package:application/features/mano/data/repository/mano_profile_repository.dart';
 import 'package:application/features/mano/data/source/local/books_local.dart';
 import 'package:application/features/mano/data/source/network/books_api.dart';
 import 'package:application/features/mano/data/source/network/mano_notification_api.dart';
 import 'package:application/features/mano/data/source/network/mano_profile_api.dart';
 import 'package:application/features/auth/data/source/remote/mano_auth_api.dart';
-import 'package:application/features/mano/domain/repository/book_repository.dart';
-import 'package:application/features/mano/domain/repository/mano_profile_repo.dart';
 import 'package:application/features/mano/presentation/controllers/book_controller.dart';
 import 'package:application/features/mano/presentation/controllers/mano_profile_controller.dart';
 import 'package:application/features/player/presentation/controller/player_controller.dart';
-import 'package:application/features/polished/presentation/controller/media_controller.dart';
-import 'package:application/features/polished/presentation/controller/media_search_controller.dart';
+import 'package:application/features/polished/controller/media_controller.dart';
+import 'package:application/features/polished/controller/media_search_controller.dart';
 import 'package:application/shared/utils/utils.dart';
 import 'package:application/features/anibla/data/models/data/carousel_item.dart';
 import 'package:application/features/anibla/data/models/main/anime.dart';
 import 'package:application/features/anibla/data/models/misc/premieres.dart';
-import 'package:application/features/anibla/data/repositories/profile_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/profile_repository.dart';
 import 'package:application/features/anibla/data/source/local/profile_local.dart';
 import 'package:application/features/anibla/data/source/local/saved_ids_local.dart';
 import 'package:application/features/anibla/presentation/controllers/anime_controller.dart';
-import 'package:application/features/anibla/presentation/controllers/saved_controller.dart';
 import 'package:application/features/anibla/data/source/local/search_history_local.dart';
 import 'package:application/features/anibla/presentation/controllers/explore_controller.dart';
 import 'package:application/features/player/data/model/service/download_models.dart';
@@ -43,24 +41,19 @@ import 'package:application/features/anibla/presentation/controllers/slider_cont
 import 'package:flutter/widgets.dart';
 import 'package:flutter_video_caching/flutter_video_caching.dart' as video_caching;
 import 'package:path_provider/path_provider.dart';
-import 'package:application/features/anibla/data/repositories/anime_repository_impl.dart';
-import 'package:application/features/anibla/data/repositories/episode_repository_impl.dart';
-import 'package:application/features/anibla/data/repositories/season_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/anime_repository.dart';
+import 'package:application/features/anibla/data/repositories/episode_repository.dart';
+import 'package:application/features/anibla/data/repositories/season_repository.dart';
 import 'package:application/features/anibla/data/source/network/anime_api.dart';
 import 'package:application/features/anibla/data/source/network/episode_api.dart';
 import 'package:application/features/anibla/data/source/network/season_api.dart';
 import 'package:application/features/anibla/data/source/network/video_api.dart';
-import 'package:application/features/anibla/domain/repositories/anime_repository.dart';
-import 'package:application/features/anibla/domain/repositories/episode_repository.dart';
-import 'package:application/features/anibla/domain/repositories/season_repository.dart';
-import 'package:application/features/anibla/data/repositories/comment_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/comment_repository.dart';
 import 'package:application/features/anibla/data/source/network/comment_api.dart';
-import 'package:application/features/anibla/domain/repositories/comment_repository.dart';
-import 'package:application/features/anibla/data/repositories/explore_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/explore_repository.dart';
 import 'package:application/features/anibla/data/source/local/history_local.dart';
 import 'package:application/features/anibla/data/source/network/explore_api.dart';
 import 'package:application/features/anibla/data/source/network/genre_api.dart';
-import 'package:application/features/anibla/domain/repositories/explore_repository.dart';
 import 'package:application/features/anibla/data/source/local/slider_local.dart';
 import 'package:application/core/network/interceptors/auth_interceptor.dart';
 import 'package:application/core/network/interceptors/error_interceptor.dart';
@@ -69,16 +62,12 @@ import 'package:application/features/auth/data/source/local/auth_storage.dart';
 import 'package:application/features/auth/data/source/remote/auth_api.dart';
 import 'package:application/features/auth/domain/repository/auth_repository.dart';
 import 'package:application/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:application/features/anibla/data/repositories/premieres_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/premieres_repository.dart';
 import 'package:application/features/anibla/data/source/local/premieres_local.dart';
 import 'package:application/features/anibla/data/source/network/premieres_api.dart';
-import 'package:application/features/anibla/domain/repositories/premieres_repository.dart';
-import 'package:application/features/anibla/presentation/bloc/calendar/calendar_bloc.dart';
 import 'package:application/features/anibla/data/source/network/profile_api.dart';
-import 'package:application/features/anibla/domain/repositories/profile_repository.dart';
-import 'package:application/features/anibla/data/repositories/slider_repository_impl.dart';
+import 'package:application/features/anibla/data/repositories/slider_repository.dart';
 import 'package:application/features/anibla/data/source/network/slider_api.dart';
-import 'package:application/features/anibla/domain/repositories/slider_repository.dart';
 import 'package:application/hive_registrar.g.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -132,7 +121,7 @@ Future<void> initializeDependencies() async {
   final neutralClient = NeutralClient()..interceptors.add(errorInterceptor);
   sl.registerSingleton<NeutralClient>(neutralClient);
 
-  final authInterceptor = AuthInterceptor();
+  final authInterceptor = AuthInterceptor(sl(), sl());
   final manoInterceptor = ManoInterceptor(sl(), sl());
   final aniblaClient = AniblaClient();
   final manoClient = ManoClient();
@@ -141,75 +130,74 @@ Future<void> initializeDependencies() async {
 
   sl
     // Register local storages;
+    ..registerSingleton<Box<Book>>(booksBox)
+    ..registerSingleton<Box<String>>(searchHistory)
     ..registerSingleton<Box<Premieres>>(calendarBox)
-    ..registerSingleton<Box<Anime>>(historyBox, instanceName: "history")
-    ..registerSingleton<Box<String>>(savedMediaIdBox, instanceName: "saved")
-    ..registerSingleton<Box<AniblaProfile>>(profileBox)
     ..registerSingleton<Box<CarouselItem>>(sliderBox)
+    ..registerSingleton<Box<AniblaProfile>>(profileBox)
     ..registerSingleton<Box<TimelineModel>>(timelineBox)
     ..registerSingleton<Box<DownloadTask>>(downloadsBox)
-    ..registerSingleton<Box<String>>(searchHistory)
-    ..registerSingleton<Box<Book>>(booksBox)
+    ..registerSingleton<Box<Anime>>(historyBox, instanceName: "history")
+    ..registerSingleton<Box<String>>(savedMediaIdBox, instanceName: "saved")
     // Register miscs;
     ..registerSingleton<AniblaClient>(aniblaClient)
     ..registerSingleton<ManoClient>(manoClient)
     ..registerSingleton<DotEnv>(dotenv)
     // Register remote Api Services;
-    ..registerSingleton<SliderApi>(SliderApi(sl()))
-    ..registerSingleton<PremieresApi>(PremieresApi(sl()))
     ..registerSingleton<AuthApi>(AuthApi(sl()))
-    ..registerSingleton<ProfileApi>(ProfileApi(sl()))
     ..registerSingleton<AnimeApi>(AnimeApi(sl()))
-    ..registerSingleton<SeasonApi>(SeasonApi(sl()))
-    ..registerSingleton<EpisodeApi>(EpisodeApi(sl()))
     ..registerSingleton<GenreApi>(GenreApi(sl()))
-    ..registerSingleton<CommentApi>(CommentApi(sl()))
     ..registerSingleton<VideoApi>(VideoApi(sl()))
-    ..registerSingleton<AniblaExploreApi>(AniblaExploreApi(sl()))
-    ..registerSingleton<DownloadsLocal>(DownloadsLocalImpl(sl()))
-    ..registerSingleton<HlsDownloadService>(HlsDownloadService(sl(), sl()))
-    ..registerSingleton<NotificationsApi>(NotificationsApi(sl()))
     ..registerSingleton<PlansApi>(PlansApi(sl()))
     ..registerSingleton<BooksApi>(BooksApi(sl()))
+    ..registerSingleton<SliderApi>(SliderApi(sl()))
+    ..registerSingleton<SeasonApi>(SeasonApi(sl()))
+    ..registerSingleton<EpisodeApi>(EpisodeApi(sl()))
+    ..registerSingleton<ProfileApi>(ProfileApi(sl()))
+    ..registerSingleton<CommentApi>(CommentApi(sl()))
     ..registerSingleton<ManoAuthApi>(ManoAuthApi(sl()))
+    ..registerSingleton<PremieresApi>(PremieresApi(sl()))
     ..registerSingleton<ManoProfileApi>(ManoProfileApi(sl()))
+    ..registerSingleton<AniblaExploreApi>(AniblaExploreApi(sl()))
+    ..registerSingleton<DownloadsLocal>(DownloadsLocalImpl(sl()))
+    ..registerSingleton<NotificationsApi>(NotificationsApi(sl()))
     ..registerSingleton<ManoNotificationApi>(ManoNotificationApi(sl()))
+    ..registerSingleton<HlsDownloadService>(HlsDownloadService(sl(), sl()))
     // Register Local Storage Services;
-    ..registerSingleton<PremieresLocal>(PremieresLocalImpl(sl()))
-    ..registerSingleton<ProfileLocal>(ProfileLocalImpl(sl()))
-    ..registerSingleton<SliderLocal>(SliderLocalImpl(sl()))
-    ..registerSingleton<HistoryLocal>(HistoryLocalImpl(sl(instanceName: 'history')))
-    ..registerSingleton<SavedLocal>(SavedLocalImpl(sl(instanceName: 'saved')))
     ..registerSingleton<Timeline>(TimelineImpl(sl()))
-    ..registerSingleton<SearchHistoryLocal>(SearchHistoryLocalImpl(sl()))
     ..registerSingleton<BooksLocal>(BooksLocalImpl(sl()))
+    ..registerSingleton<SliderLocal>(SliderLocalImpl(sl()))
+    ..registerSingleton<ProfileLocal>(ProfileLocalImpl(sl()))
+    ..registerSingleton<PremieresLocal>(PremieresLocalImpl(sl()))
+    ..registerSingleton<SearchHistoryLocal>(SearchHistoryLocalImpl(sl()))
+    ..registerSingleton<SavedLocal>(SavedLocalImpl(sl(instanceName: 'saved')))
+    ..registerSingleton<HistoryLocal>(HistoryLocalImpl(sl(instanceName: 'history')))
     // Register Repositories;
-    ..registerLazySingleton<SliderRepository>(() => SliderRepositoryImpl(sl(), sl()))
-    ..registerLazySingleton<PremieresRepository>(() => PremieresRepositoryImpl(sl(), sl()))
+    ..registerLazySingleton<SeasonRepository>(() => SeasonRepository(sl()))
+    ..registerLazySingleton<BookRepository>(() => BookRepository(sl(), sl()))
+    ..registerLazySingleton<CommentRepository>(() => CommentRepository(sl()))
+    ..registerLazySingleton<SliderRepository>(() => SliderRepository(sl(), sl()))
+    ..registerLazySingleton<AnimeRepository>(() => AnimeRepository(sl(), sl(), sl()))
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<EpisodeRepository>(() => EpisodeRepositoryImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<CommentRepository>(() => CommentRepositoryImpl(sl()))
-    ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl(), sl(), sl(), sl(), sl()))
-    ..registerLazySingleton<AnimeRepository>(() => AnimeRepositoryImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<SeasonRepository>(() => SeasonRepositoryImpl(sl()))
-    ..registerLazySingleton<ExploreRepository>(() => ExploreRepositoryImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<BookRepository>(() => BookRepositoryImpl(sl(), sl()))
-    ..registerLazySingleton<ManoProfileRepo>(() => ManoProfileRepoImpl(sl(), sl()))
+    ..registerLazySingleton<PremieresRepository>(() => PremieresRepository(sl(), sl()))
+    ..registerLazySingleton<ExploreRepository>(() => ExploreRepository(sl(), sl(), sl()))
+    ..registerLazySingleton<EpisodeRepository>(() => EpisodeRepository(sl(), sl(), sl()))
+    ..registerLazySingleton<ManoProfileRepository>(() => ManoProfileRepository(sl(), sl()))
+    ..registerLazySingleton<ProfileRepository>(() => ProfileRepository(sl(), sl(), sl(), sl(), sl()))
     // Register State managers;
     ..registerFactory<AuthBloc>(() => AuthBloc(sl()))
-    ..registerFactory<CalendarBloc>(() => CalendarBloc(sl()))
     // Register Signal controllers;
-    ..registerLazySingleton<ProfileController>(() => ProfileController(sl()))
-    ..registerLazySingleton<ManoProfileController>(() => ManoProfileController(sl(), sl()))
-    ..registerLazySingleton<LocalAnimesController>(() => LocalAnimesController(sl(), sl(), sl()))
-    ..registerLazySingleton<CommentController>(() => CommentController(sl(), sl()))
-    ..registerLazySingleton<AnimeController>(() => AnimeController(sl(), sl(), sl()))
-    ..registerLazySingleton<ExploreController>(() => ExploreController(sl(), sl()))
-    ..registerLazySingleton<SliderController>(() => SliderController(sl()))
     ..registerLazySingleton<BookController>(() => BookController(sl()))
-    ..registerLazySingleton<MediaController>(() => MediaController(sl(), sl(), sl(), sl()))
-    ..registerLazySingleton<GetVideoCallback>(() => sl<MediaController>().getVideo)
-    ..registerLazySingleton<AnimeFeedController>(() => AnimeFeedController(sl()))
+    ..registerLazySingleton<TimerController>(() => TimerController(sl()))
+    ..registerLazySingleton<SliderController>(() => SliderController(sl()))
+    ..registerLazySingleton<ProfileController>(() => ProfileController(sl()))
     ..registerLazySingleton<PlayerController>(() => PlayerController(sl(), sl()))
-    ..registerFactory<MediaSearchController>(() => MediaSearchController(sl(), sl()));
+    ..registerLazySingleton<AnimeFeedController>(() => AnimeFeedController(sl()))
+    ..registerLazySingleton<GetVideoCallback>(() => sl<MediaController>().getVideo)
+    ..registerLazySingleton<ExploreController>(() => ExploreController(sl(), sl()))
+    ..registerLazySingleton<CommentController>(() => CommentController(sl(), sl()))
+    ..registerFactory<MediaSearchController>(() => MediaSearchController(sl(), sl()))
+    ..registerLazySingleton<AnimeController>(() => AnimeController(sl(), sl(), sl()))
+    ..registerLazySingleton<MediaController>(() => MediaController(sl(), sl(), sl(), sl()))
+    ..registerLazySingleton<ManoProfileController>(() => ManoProfileController(sl(), sl()));
 }

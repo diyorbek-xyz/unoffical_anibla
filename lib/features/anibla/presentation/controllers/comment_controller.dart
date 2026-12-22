@@ -1,6 +1,6 @@
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
 import 'package:application/features/anibla/data/models/data/comment.dart';
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
-import 'package:application/features/anibla/domain/repositories/comment_repository.dart';
+import 'package:application/features/anibla/data/repositories/comment_repository.dart';
 import 'package:application/features/anibla/presentation/controllers/anime_controller.dart';
 import 'package:application/shared/controller/signal_state.dart';
 import 'package:application/shared/utils/extensions.dart';

@@ -1,120 +1,107 @@
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
+import 'package:application/features/anibla/presentation/controllers/timer_controller.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:application/features/anibla/presentation/widgets/media_card.dart';
-import 'package:application/features/anibla/presentation/bloc/calendar/calendar_bloc.dart';
-import 'package:application/features/anibla/presentation/bloc/calendar/calendar_event.dart';
-import 'package:application/features/anibla/presentation/bloc/calendar/calendar_state.dart';
 import 'package:application/features/anibla/data/models/misc/premieres.dart';
 import 'package:application/injection_container.dart';
 import 'package:application/main.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class Calendar extends StatelessWidget {
+class Calendar extends StatefulWidget {
   const Calendar({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return FocusTraversalGroup(
-      policy: WidgetOrderTraversalPolicy(),
-      child: BlocProvider(
-        create: (context) => sl<CalendarBloc>()..add(GetCalendarWeekly()),
-        child: BlocBuilder<CalendarBloc, CalendarState>(
-          builder: (context, state) {
-            final isMobile = MediaQuery.of(context).size.width < MOBILE_WIDTH;
-            final isLoading = state is! CalendarWeeklySuccess;
-            final fake = List.generate(7, (index) => Premieres(premieres: List.generate(2, (index) => .new(),)));
-            final data = isLoading ? fake : state.data;
-            final outerRadius = Radius.circular(20);
-            final innerRadius = Radius.circular(5);
+  State<Calendar> createState() => _CalendarState();
+}
 
-            return Skeletonizer(
-              enabled: isLoading,
-              enableSwitchAnimation: true,
-              child: Padding(
-                padding: .only(bottom: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Skeleton.keep(
-                      keep: true,
-                      child: ListTile(
-                        leading: Icon(Icons.calendar_month),
-                        trailing: IconButton(
-                          onPressed: () => context.read<CalendarBloc>().add(GetCalendarWeekly()),
-                          icon: Icon(Icons.refresh),
-                        ),
-                        minTileHeight: 80,
-                        title: Text(
-                          "Yangi qismlar ro'yxati",
-                          style: isMobile ? context.textTheme.headlineSmall : context.textTheme.headlineLarge,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: isMobile ? 300 : 350,
-                      child: CustomScrollView(
-                        shrinkWrap: true,
-                        scrollDirection: Axis.horizontal,
-                        slivers: [
-                          const SliverToBoxAdapter(child: SizedBox(width: 5)),
-                          ...data.map(
-                            (e) => SliverPadding(
-                              padding: const EdgeInsets.only(right: 5, left: 5),
-                              sliver: SliverCrossAxisGroup(
-                                slivers: [
-                                  SliverConstrainedCrossAxis(
-                                    maxExtent: 31,
-                                    sliver: PinnedHeaderSliver(child: weekTitle(context, innerRadius, outerRadius, e)),
-                                  ),
-                                  SliverConstrainedCrossAxis(maxExtent: 5, sliver: const SliverToBoxAdapter(child: SizedBox())),
-                                  SliverCrossAxisExpanded(
-                                    flex: 1,
-                                    sliver: SliverToBoxAdapter(child: timers(context, innerRadius, outerRadius, e)),
-                                  ),
-                                ],
+class _CalendarState extends State<Calendar> {
+  late final _weeklyPremieres = sl<TimerController>().fullWeek();
+
+  @override
+  Widget build(BuildContext context) {
+    return SignalBuilder(
+      builder: (context) {
+        final states = _weeklyPremieres.map((e) => e.value);
+        final outerRadius = Radius.circular(20);
+        final innerRadius = Radius.circular(5);
+        return Padding(
+          padding: .only(bottom: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ListTile(
+                leading: Icon(Icons.calendar_month),
+                trailing: IconButton(onPressed: () {}, icon: Icon(Icons.refresh)),
+                minTileHeight: 80,
+                title: Text(
+                  "Yangi qismlar ro'yxati",
+                  style: context.isMobile ? context.textTheme.headlineSmall : context.textTheme.headlineLarge,
+                ),
+              ),
+
+              SizedBox(
+                height: context.isMobile ? 300 : 350,
+                child: CustomScrollView(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  slivers: [
+                    const SliverToBoxAdapter(child: SizedBox(width: 5)),
+                    ...states.map((e) {
+                      return Skeletonizer.sliver(
+                        enabled: e.isLoading,
+                        child: SliverPadding(
+                          padding: const EdgeInsets.only(right: 5, left: 5),
+                          sliver: SliverCrossAxisGroup(
+                            slivers: [
+                              SliverConstrainedCrossAxis(
+                                maxExtent: 31,
+                                sliver: PinnedHeaderSliver(child: weekTitle(context, innerRadius, outerRadius, e.value)),
                               ),
-                            ),
+                              SliverConstrainedCrossAxis(maxExtent: 5, sliver: const SliverToBoxAdapter(child: SizedBox())),
+                              SliverCrossAxisExpanded(
+                                flex: 1,
+                                sliver: SliverToBoxAdapter(child: timers(context, innerRadius, outerRadius, e.value)),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
+                        ),
+                      );
+                    }),
                   ],
                 ),
               ),
-            );
-          },
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 
-  Container weekTitle(BuildContext context, Radius innerRadius, Radius outerRadius, Premieres? e) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-      decoration: BoxDecoration(
-        color: context.colors.primary,
-        borderRadius: BorderRadius.only(
-          bottomLeft: innerRadius,
-          bottomRight: outerRadius,
-          topLeft: outerRadius,
-          topRight: outerRadius,
-        ),
+  Widget weekTitle(BuildContext context, Radius innerRadius, Radius outerRadius, Premieres? e) => Container(
+    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+    decoration: BoxDecoration(
+      color: context.colors.primary,
+      borderRadius: BorderRadius.only(
+        bottomLeft: innerRadius,
+        bottomRight: outerRadius,
+        topLeft: outerRadius,
+        topRight: outerRadius,
       ),
-      child: Skeleton.ignore(
-        ignore: true,
-        child: Text(
-          "${toBeginningOfSentenceCase(DateTime.tryParse(e?.date ?? "")?.formatDynamicWeeks())}${e?.premieres != null ? " ${e?.premieres.length}ta" : ""}",
-          style: TextStyle(color: context.colors.onPrimary),
-        ),
+    ),
+    child: Skeleton.ignore(
+      ignore: true,
+      child: Text(
+        "${toBeginningOfSentenceCase(DateTime.tryParse(e?.date ?? "")?.formatDynamicWeeks())}${e?.premieres != null ? " ${e?.premieres.length}ta" : ""}",
+        style: TextStyle(color: context.colors.onPrimary),
       ),
-    );
-  }
+    ),
+  );
 
-  Container timers(BuildContext context, Radius innerRadius, Radius outerRadius, Premieres? calendar) {
+  Widget timers(BuildContext context, Radius innerRadius, Radius outerRadius, Premieres? calendar) {
     final isMobile = MediaQuery.of(context).size.width < MOBILE_WIDTH;
     final double width = isMobile ? 150 : 180;
 

@@ -2,9 +2,9 @@ import 'dart:ui';
 
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
+import 'package:application/shared/image_provider/fallback_provider.dart';
 import 'package:application/shared/utils/base_url.dart';
 import 'package:application/shared/utils/extensions.dart';
-import 'package:application/shared/widgets/image.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -99,7 +99,7 @@ class MediaPageHero extends StatelessWidget {
                                 child: AspectRatio(
                                   aspectRatio: 0.65,
                                   child: isUsable(thumbnail)
-                                      ? SafeImage(imageUrl: thumbnail, fit: BoxFit.cover)
+                                      ? Ink.image(image: imageProviderFallback(thumbnail), fit: BoxFit.cover)
                                       : Skeleton.leaf(enabled: true, child: Container(color: context.colors.error)),
                                 ),
                               ),

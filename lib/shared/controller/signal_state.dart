@@ -1,5 +1,5 @@
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
+import 'package:application/shared/models/pagination.dart';
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -47,6 +47,7 @@ abstract class BigSignalState<T, Q> with _$BigSignalState<T, Q> {
   BigSignalState<T, Q> setLoading(bool value) => copyWith(isLoading: value);
 }
 
+// @ should remove ts>
 @freezed
 abstract class NamedSignalState<T> with _$NamedSignalState<T> {
   const NamedSignalState._();

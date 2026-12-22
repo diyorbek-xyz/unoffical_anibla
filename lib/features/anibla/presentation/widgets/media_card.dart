@@ -2,13 +2,11 @@ import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
 import 'package:application/features/anibla/data/enums/media_type.dart';
 import 'package:application/features/anibla/data/models/main/anime.dart';
-import 'package:application/features/anibla/data/models/props/media_props.dart';
+import 'package:application/features/anibla/data/middle_models/props/media_props.dart';
 import 'package:application/features/mano/data/models/main/book.dart';
 import 'package:application/shared/utils/base_url.dart';
-import 'package:application/features/anibla/presentation/controllers/saved_controller.dart';
 import 'package:application/shared/image_provider/fallback_provider.dart';
 import 'package:application/shared/utils/extensions.dart';
-import 'package:application/injection_container.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -38,7 +36,6 @@ class MediaCard extends StatefulWidget {
     this.badges = const [],
     this.borderRadius = const .all(.circular(17)),
   });
-  static double width = 150;
 
   @override
   State<MediaCard> createState() => _MediaCardState();
@@ -47,10 +44,10 @@ class MediaCard extends StatefulWidget {
     Anime anime, {
     bool? expand,
     double? aspectRatio,
-    List<String>? badges,
-    BorderRadius? borderRadius,
+    List<String> badges = const [],
+    BorderRadius borderRadius = const .all(.circular(17)),
   }) => MediaCard(
-    borderRadius: borderRadius ?? const .all(.circular(17)),
+    borderRadius: borderRadius,
     aspectRatio: aspectRatio,
     expand: expand,
     id: anime.id,
@@ -86,16 +83,13 @@ class MediaCard extends StatefulWidget {
 }
 
 class _MediaCardState extends State<MediaCard> {
-  late final LocalAnimesController savedController;
   bool isSaved = false;
 
   void save() {
     setState(() => isSaved = !isSaved);
-    savedController.saveMedia(widget.id, widget.type);
   }
 
   void handleClick(BuildContext context, Offset position, double space) {
-    setState(() => isSaved = savedController.isThisSaved(widget.id));
     final overlay = (Overlay.of(context).context.findRenderObject() as RenderBox).size;
     final screen = MediaQuery.sizeOf(context);
     showMenu<String>(
@@ -122,20 +116,24 @@ class _MediaCardState extends State<MediaCard> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    savedController = sl();
+  Widget build(BuildContext context) {
+    final width = (widget.expand != null && widget.expand!) ? double.infinity : (context.isMobile ? 150 : 180);
+    return SizedBox(
+      width: width.toDouble(),
+      child: (widget.expand == null || !widget.expand! || widget.aspectRatio != null)
+          ? AspectRatio(aspectRatio: widget.aspectRatio ?? 9 / 15, child: _cardBody)
+          : _cardBody,
+    );
   }
 
-  @override
-  Widget build(BuildContext context) {
+  Widget get _cardBody {
     final badges = [
       widget.type.toString(),
       if (widget.progress != null) widget.progress,
       if (widget.badges != null) ...widget.badges!,
     ].cast<String>().toList();
 
-    final cover = GestureDetector(
+    return GestureDetector(
       onSecondaryTapDown: (details) => handleClick(context, details.globalPosition, 10),
       onLongPressStart: (details) => handleClick(context, details.globalPosition, 10),
       child: InkWell(
@@ -182,12 +180,6 @@ class _MediaCardState extends State<MediaCard> {
           ],
         ),
       ),
-    );
-    return SizedBox(
-      width: (widget.expand != null && widget.expand!) ? double.infinity : (context.isMobile ? 150 : 180),
-      child: (widget.expand == null || !widget.expand! || widget.aspectRatio != null)
-          ? AspectRatio(aspectRatio: widget.aspectRatio ?? 9 / 15, child: cover)
-          : cover,
     );
   }
 

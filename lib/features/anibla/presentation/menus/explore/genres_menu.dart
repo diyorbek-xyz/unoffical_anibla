@@ -3,7 +3,7 @@ import 'package:application/features/anibla/data/models/data/genre.dart';
 import 'package:application/shared/widgets/error.dart';
 import 'package:application/features/anibla/presentation/controllers/explore_controller.dart';
 import 'package:application/injection_container.dart';
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:signals_flutter/signals_flutter.dart';

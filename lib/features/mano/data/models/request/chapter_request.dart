@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
+import 'package:application/shared/models/pagination.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part "chapter_request.g.dart";

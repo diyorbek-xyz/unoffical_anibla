@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:application/core/network/clients/neutral_client.dart';
-import 'package:application/core/network/paths/mano_paths.dart';
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/paths/mano_path.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:application/features/auth/data/models/login_model.dart';
 import 'package:application/features/auth/data/models/mano_authback.dart';
 import 'package:application/features/auth/data/source/local/auth_storage.dart';
@@ -46,7 +46,7 @@ class ManoInterceptor extends Interceptor {
       if (tokens == null) throw SimpleFailure("no tokens");
       final body = {"refresh_token": tokens.refreshToken};
       final response = await client.fetch(
-        RequestOptions(baseUrl: ManoPaths.baseUrl, method: HttpMethod.POST, path: ManoPaths.refreshToken, data: body),
+        RequestOptions(baseUrl: ManoPath.apiBaseUrl, method: HttpMethod.POST, path: ManoPath.refreshToken, data: body),
       );
       final data = ManoAuthed.fromJson(response.data);
       final newTokens = TokensModel(accessToken: data.accessToken, refreshToken: data.refreshToken);

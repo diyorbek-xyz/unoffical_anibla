@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
+import 'package:application/shared/models/pagination.dart';
 import 'package:application/features/anibla/data/models/misc/premiere.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hive_ce/hive_ce.dart';

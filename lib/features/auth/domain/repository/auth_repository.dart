@@ -1,6 +1,6 @@
 import 'package:application/features/mano/data/models/main/mano_profile.dart';
 import 'package:application/features/auth/data/models/login_model.dart';
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:application/features/auth/data/models/mano_callback.dart';
 import 'package:application/features/auth/data/models/mano_callfront.dart';
 import 'package:dartz/dartz.dart';

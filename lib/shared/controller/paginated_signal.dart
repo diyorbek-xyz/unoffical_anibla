@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
+import 'package:application/shared/models/pagination.dart';
 import 'package:application/shared/controller/signal_state.dart';
 import 'package:flutter/foundation.dart';
 import 'package:signals_flutter/signals_flutter.dart' as sg;

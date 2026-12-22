@@ -1,7 +1,7 @@
-import 'package:application/core/network/resources/failure.dart';
-import 'package:application/features/anibla/data/models/helper/pagination.dart';
+import 'package:application/core/network/errors/failure.dart';
+import 'package:application/shared/models/pagination.dart';
 import 'package:application/features/anibla/data/models/main/episode.dart';
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
 import 'package:application/features/player/presentation/controller/player_controller.dart';
 import 'package:application/features/player/presentation/widgets/player_scope.dart';
 import 'package:application/injection_container.dart';

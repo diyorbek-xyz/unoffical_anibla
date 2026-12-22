@@ -6,7 +6,7 @@ import 'package:application/features/player/data/model/player_props.dart';
 import 'package:application/features/player/data/model/timeline_model.dart';
 import 'package:application/features/player/data/services/dowload_hls.dart';
 import 'package:application/features/player/data/source/local/timeline.dart';
-import 'package:application/features/polished/presentation/controller/media_controller.dart';
+import 'package:application/features/polished/controller/media_controller.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:application/shared/utils/utils.dart';
 import 'package:material_ui/material_ui.dart';

@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:application/core/config/theme/app_colors.dart';
 import 'package:application/core/config/theme/app_theme.dart';
-import 'package:application/features/anibla/data/models/props/media_props.dart';
+import 'package:application/features/anibla/data/middle_models/props/media_props.dart';
 import 'package:application/features/mano/data/models/data/mano_chapter.dart';
 import 'package:application/features/mano/presentation/controllers/book_controller.dart';
 import 'package:application/injection_container.dart';

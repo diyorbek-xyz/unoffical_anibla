@@ -1,4 +1,4 @@
-import 'package:application/features/anibla/data/models/request/animes_query.dart';
+import 'package:application/features/anibla/data/middle_models/request/animes_query.dart';
 
 class RecommendRequests {
   static const mythAnimes = AnimesQuery(genres: ["681cf5e5a4f5ab34c05b2984"]);

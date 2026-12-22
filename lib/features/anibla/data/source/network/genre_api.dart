@@ -1,7 +1,7 @@
 import 'package:application/core/network/clients/anibla_client.dart';
-import 'package:application/features/anibla/data/models/response/categories_response.dart';
+import 'package:application/features/anibla/data/middle_models/response/categories_response.dart';
 import 'package:application/shared/models/api_response.dart';
-import 'package:application/features/anibla/data/models/response/genres_response.dart';
+import 'package:application/features/anibla/data/middle_models/response/genres_response.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 

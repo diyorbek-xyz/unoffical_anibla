@@ -1,17 +1,17 @@
 import 'dart:io';
 
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:application/features/anibla/presentation/controllers/profile_errors.dart';
 import 'package:application/features/auth/domain/repository/auth_repository.dart';
 import 'package:application/features/mano/data/models/data/mano_notification.dart';
 import 'package:application/features/mano/data/models/main/mano_profile.dart';
 import 'package:application/features/mano/data/models/request/mano_notification_req.dart';
-import 'package:application/features/mano/domain/repository/mano_profile_repo.dart';
+import 'package:application/features/mano/data/repository/mano_profile_repository.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:signals_flutter/signals_flutter.dart';
 
 class ManoProfileController {
-  final ManoProfileRepo _manoProfileRepo;
+  final ManoProfileRepository _manoProfileRepo;
   final AuthRepository _authRepository;
   ManoProfileController(this._manoProfileRepo, this._authRepository);
 

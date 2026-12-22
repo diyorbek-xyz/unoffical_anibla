@@ -1,10 +1,10 @@
-import 'package:application/core/network/clients/mano_client.dart';
+import 'package:application/core/network/paths/anibla_path.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 
 class AniblaClient extends DioForNative {
   AniblaClient() : super(baseOptions);
-  static final baseOptions = BaseOptions(baseUrl: "$AMEDIA_URL/api", headers: headers);
+  static final baseOptions = BaseOptions(baseUrl: AniblaPath.apiBaseUrl, headers: headers);
   static const headers = {
     "User-Agent": "okhttp/4.12.0",
     "Accept-Encoding": "gzip",

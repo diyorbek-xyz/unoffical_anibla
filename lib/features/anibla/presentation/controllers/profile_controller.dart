@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'package:application/features/anibla/data/models/main/anibla_profile.dart';
+import 'package:application/features/anibla/data/repositories/profile_repository.dart';
 import 'package:application/shared/utils/extensions.dart';
 import 'package:application/features/anibla/data/models/misc/plan.dart';
-import 'package:application/features/anibla/data/models/response/anibla_notification_res.dart';
-import 'package:application/features/anibla/domain/repositories/profile_repository.dart';
+import 'package:application/features/anibla/data/middle_models/response/anibla_notification_res.dart';
 import 'package:application/features/anibla/presentation/controllers/profile_errors.dart';
-import 'package:application/core/network/resources/failure.dart';
+import 'package:application/core/network/errors/failure.dart';
 import 'package:signals_flutter/signals_core.dart';
 
 class ProfileController {
